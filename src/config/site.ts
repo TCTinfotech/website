@@ -8,3 +8,16 @@ export const site = {
   // Leave empty and scheduling triggers open the contact form instead.
   schedulerUrl: '',
 };
+
+const SCHEDULER_URL_PREFIX = 'https://calendar.google.com/calendar/appointments/schedules/';
+
+if (site.schedulerUrl && !site.schedulerUrl.startsWith(SCHEDULER_URL_PREFIX)) {
+  throw new Error(
+    `site.schedulerUrl must start with ${SCHEDULER_URL_PREFIX} (use the "Inline booking page" embed URL, not a calendar.app.google link). Got: ${site.schedulerUrl}`,
+  );
+}
+
+/** Which popup a "Schedule Discovery Call" trigger opens (build-time decision, see spec D12). */
+export function scheduleTrigger(): 'schedule' | 'contact' {
+  return site.schedulerUrl ? 'schedule' : 'contact';
+}

@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import { scheduleTrigger } from '../config/site';
 const heading = 'Our';
 const headingEm = 'Mission';
 const mission = 'To empower businesses by solving their toughest IT challenges with expert skill, open communication, and a team that truly cares—building lasting partnerships rooted in trust and innovation so you can focus on growth and impact.';
@@ -9,7 +9,7 @@ const features = [
   { title: 'Tighter security & compliance', desc: 'Reduced risk and easier audits.', colorFrom: 'from-purple-500', colorTo: 'to-purple-600' },
   { title: 'Scalable foundations', desc: 'Expand confidently, without re-platforming every year.', colorFrom: 'from-orange-500', colorTo: 'to-orange-600' },
 ];
-const cta = { label: 'Schedule Discovery Call', href: `mailto:${site.contactEmail}` };
+const cta = { label: 'Schedule Discovery Call', href: '#', modal: scheduleTrigger() };
 const dashboard = {
   title: 'IT Health Dashboard',
   statusText: 'All Systems Online',
@@ -48,7 +48,7 @@ const dashboard = {
             </div>
           ))}
         </div>
-        <a href={cta.href} class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg font-semibold transition-all duration-200 transform hover:scale-105">{cta.label}</a>
+        <a href={cta.href} data-open-modal={cta.modal} class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg font-semibold transition-all duration-200 transform hover:scale-105">{cta.label}</a>
       </div>
       <div class="relative">
         <div class="bg-white/5 backdrop-blur-sm border border-white/20 rounded-3xl p-6 shadow-2xl">

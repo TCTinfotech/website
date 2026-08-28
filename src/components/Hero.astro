@@ -1,10 +1,10 @@
 ---
-import { site } from '../config/site';
+import { scheduleTrigger } from '../config/site';
 const headlinePart1 = 'Make IT';
 const headlineEm = 'effortless';
 const headlinePart2 = "—so growth isn't optional";
 const subcopy = `When technology just works, your business moves faster, serves customers better, and sleeps easier at night. TCT Infotech delivers dependable, cutting-edge IT support that keeps you secure, online, and scaling—without the chaos or surprise costs.`;
-const primaryCTA = { href: `mailto:${site.contactEmail}`, label: 'Schedule Discovery Call' };
+const primaryCTA = { href: '#', modal: scheduleTrigger(), label: 'Schedule Discovery Call' };
 const secondaryCTA = { href: '#', modal: 'contact', label: 'Get Tailored Quote' };
 const badges = [
   { title: 'Network', subtitle: 'Management', colorFrom: 'from-blue-900/30', colorTo: 'to-blue-800/10' },
@@ -21,7 +21,7 @@ const badges = [
   <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">{headlinePart1} <span class="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">{headlineEm}</span>{headlinePart2}</h1>
   <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-4xl mx-auto leading-relaxed">{subcopy}</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a href={primaryCTA.href} class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl">{primaryCTA.label}</a>
+      <a href={primaryCTA.href} data-open-modal={primaryCTA.modal} class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl">{primaryCTA.label}</a>
       <a href={secondaryCTA.href} data-open-modal={secondaryCTA.modal} class="px-8 py-4 border border-white/20 hover:border-white/40 text-white rounded-full text-lg font-medium transition-all duration-200 backdrop-blur-sm">{secondaryCTA.label}</a>
     </div>
     <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
