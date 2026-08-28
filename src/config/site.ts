@@ -6,7 +6,7 @@ export const site = {
   //   https://calendar.google.com/calendar/appointments/schedules/<id>?gv=true
   // (short calendar.app.google links refuse to load in an iframe).
   // Leave empty and scheduling triggers open the contact form instead.
-  schedulerUrl: '',
+  schedulerUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ06P4LXeSQFWI3saiqyD0Ays7lqqXIYdYmRFY87wjkjj60JfyeF80obrOGh7-2JW8tmOQ9wvwyu?gv=true',
 };
 
 const SCHEDULER_URL_PREFIX = 'https://calendar.google.com/calendar/appointments/schedules/';
