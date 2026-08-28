@@ -1,5 +1,6 @@
 {
   "name": "tctinfotech",
+  "packageManager": "pnpm@10.16.1",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
