@@ -1,10 +1,11 @@
 ---
+import { site } from '../config/site';
 const headlinePart1 = 'Make IT';
 const headlineEm = 'effortless';
 const headlinePart2 = "—so growth isn't optional";
 const subcopy = `When technology just works, your business moves faster, serves customers better, and sleeps easier at night. TCT Infotech delivers dependable, cutting-edge IT support that keeps you secure, online, and scaling—without the chaos or surprise costs.`;
-const primaryCTA = { href: 'mailto:Info@tctinfotech.com', label: 'Schedule Discovery Call' };
-const secondaryCTA = { href: 'mailto:Info@tctinfotech.com', label: 'Get Tailored Quote' };
+const primaryCTA = { href: `mailto:${site.contactEmail}`, label: 'Schedule Discovery Call' };
+const secondaryCTA = { href: `mailto:${site.contactEmail}`, label: 'Get Tailored Quote' };
 const badges = [
   { title: 'Network', subtitle: 'Management', colorFrom: 'from-blue-900/30', colorTo: 'to-blue-800/10' },
   { title: 'Cloud', subtitle: 'Solutions', colorFrom: 'from-green-900/30', colorTo: 'to-green-800/10' },

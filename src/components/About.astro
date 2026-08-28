@@ -1,4 +1,5 @@
 ---
+import { site } from '../config/site';
 const heading = 'Our';
 const headingEm = 'Mission';
 const mission = 'To empower businesses by solving their toughest IT challenges with expert skill, open communication, and a team that truly cares—building lasting partnerships rooted in trust and innovation so you can focus on growth and impact.';
@@ -8,7 +9,7 @@ const features = [
   { title: 'Tighter security & compliance', desc: 'Reduced risk and easier audits.', colorFrom: 'from-purple-500', colorTo: 'to-purple-600' },
   { title: 'Scalable foundations', desc: 'Expand confidently, without re-platforming every year.', colorFrom: 'from-orange-500', colorTo: 'to-orange-600' },
 ];
-const cta = { label: 'Schedule Discovery Call', href: 'mailto:Info@tctinfotech.com' };
+const cta = { label: 'Schedule Discovery Call', href: `mailto:${site.contactEmail}` };
 const dashboard = {
   title: 'IT Health Dashboard',
   statusText: 'All Systems Online',
