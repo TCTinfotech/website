@@ -10,7 +10,8 @@ const primary = {
 };
 const secondary = {
   label: 'Get Tailored IT Roadmap',
-  href: `mailto:${site.contactEmail}?subject=Tailored Quote Request`,
+  href: '#',
+  modal: 'contact',
   classes: 'px-10 py-5 border-2 border-white/30 hover:border-white/50 text-white rounded-full text-lg font-semibold transition-all duration-200 backdrop-blur-sm hover:bg-white/10'
 };
 const contact = { intro: 'Email us directly', email: site.contactEmail, emailLink: `mailto:${site.contactEmail}` };
@@ -28,7 +29,7 @@ const highlights = [
     <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">{subcopy}</p>
     <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
       <a href={primary.href} class={primary.classes}>{primary.label}</a>
-      <a href={secondary.href} class={secondary.classes}>{secondary.label}</a>
+      <a href={secondary.href} data-open-modal={secondary.modal} class={secondary.classes}>{secondary.label}</a>
     </div>
     <div class="bg-white/5 backdrop-blur-sm border border-white/20 rounded-3xl p-8 max-w-2xl mx-auto">
       <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">

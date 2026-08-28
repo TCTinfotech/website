@@ -10,7 +10,7 @@ const company = {
 const ready = {
   heading: 'Ready to make IT easy?',
   subcopy: "Let's map a plan that fits your goals and budget.",
-  cta: { label: 'Contact us', href: `mailto:${company.contactEmail}` },
+  cta: { label: 'Contact us', href: '#', modal: 'contact' },
 };
 
 // Footer link sections: flexible array so new sections can be added in frontmatter
@@ -30,7 +30,7 @@ const footerLinks = [
       { title: 'Cloud Services', url: '#services' },
       { title: 'Backup & Recovery', url: '#services' },
       { title: 'VoIP Systems', url: '#services' },
-      { title: 'Get Quote', url: `mailto:${company.contactEmail}` },
+      { title: 'Get Quote', url: '#', modal: 'contact' },
     ],
   },
 ];
@@ -51,7 +51,7 @@ const legal = [
         <div class="mb-6">
           <h4 class="font-semibold mb-3">{ready.heading}</h4>
           <p class="text-gray-400 text-sm mb-4">{ready.subcopy}</p>
-          <a href={ready.cta.href} class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 7.89c.39.39 1.02.39 1.41 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>{company.contactEmail}</a>
+          <a href={ready.cta.href} data-open-modal={ready.cta.modal} class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 7.89c.39.39 1.02.39 1.41 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>{company.contactEmail}</a>
         </div>
       </div>
 
@@ -60,7 +60,7 @@ const legal = [
           <h3 class="font-semibold mb-4">{section.section}</h3>
           <ul class="space-y-3">
             {section.links.map((link) => (
-              <li><a href={link.url} class="text-gray-400 hover:text-white transition-colors">{link.title}</a></li>
+              <li><a href={link.url} data-open-modal={link.modal} class="text-gray-400 hover:text-white transition-colors">{link.title}</a></li>
             ))}
           </ul>
         </div>
