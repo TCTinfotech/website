@@ -6,9 +6,9 @@
   command = "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm build"
   publish = "dist"
 
-# Set Node version for Netlify's build image (optional but recommended)
+# Node version for Netlify builds (24 = Netlify image default as of 2026-08)
 [context.production.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "24"
 
 # Uncomment and set functions directory when using SSR/Netlify adapter
 # [build]
