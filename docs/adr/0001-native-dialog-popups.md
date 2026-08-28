@@ -21,6 +21,6 @@ The Services popup is rebuilt on this primitive; cards become `<button>`s.
 ## Consequences
 
 - Focus trapping, inert background, top-layer stacking and Escape come from the browser, which is what Lighthouse/axe check for.
-- Components never manage open/close state; they only react to `modal:open`/`close` events.
+- Components never manage open/close state; they only react to `modal:open` / `modal:close` custom events dispatched by the opener (`modal:close` is normalised from the browser's `close`/`toggle`, since some Chromium builds were observed delivering only `toggle`).
 - Styling is custom CSS inside `Modal.astro` (Tailwind is not running).
 - Alpine.js stays only for the mobile nav; no popup depends on it.

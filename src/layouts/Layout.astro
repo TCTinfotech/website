@@ -2,6 +2,7 @@
 import '../styles/index.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
 
 interface Props {
   title: string;
@@ -33,6 +34,7 @@ const { title, description } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <ContactModal />
   </body>
 </html>
 
@@ -40,6 +42,7 @@ const { title, description } = Astro.props;
   // Popup opener — the only place that opens/closes <dialog>s.
   // Contract: docs/adr/0001-native-dialog-popups.md
   const HASH_FLAG = 'openedByHash';
+  const CLOSED_FLAG = 'modalClosed';
 
   function dialogFor(name: string): HTMLDialogElement | null {
     const el = document.getElementById(`${name}-modal`);
@@ -62,6 +65,7 @@ const { title, description } = Astro.props;
     if (!opts.stack) closeAllOpen();
     if (!document.querySelector('dialog[open]')) setScrollbarWidth();
     if (opts.fromHash) dialog.dataset[HASH_FLAG] = '';
+    delete dialog.dataset[CLOSED_FLAG];
     dialog.showModal();
     dialog.dispatchEvent(new CustomEvent('modal:open'));
     return true;
@@ -98,21 +102,31 @@ const { title, description } = Astro.props;
     if (dialog?.hasAttribute('data-hash-open')) openModal(name, { fromHash: true });
   }
 
-  // 'close' does not bubble; listen in the capture phase.
-  document.addEventListener(
-    'close',
-    (event) => {
-      const dialog = event.target;
-      if (!(dialog instanceof HTMLDialogElement)) return;
-      if (!(HASH_FLAG in dialog.dataset)) return;
+  // Closing: browsers fire 'close' and (newer ones) 'toggle' — neither bubbles, and
+  // some builds only deliver one of them. Normalise to a single 'modal:close' per cycle.
+  function onClosed(dialog: HTMLDialogElement) {
+    if (dialog.open || CLOSED_FLAG in dialog.dataset) return;
+    dialog.dataset[CLOSED_FLAG] = '';
+
+    if (HASH_FLAG in dialog.dataset) {
       delete dialog.dataset[HASH_FLAG];
       const name = dialog.id.replace(/-modal$/, '');
       if (location.hash === `#${name}`) {
         history.replaceState(null, '', location.pathname + location.search);
       }
-    },
-    true,
-  );
+    }
+    dialog.dispatchEvent(new CustomEvent('modal:close'));
+  }
+
+  for (const type of ['close', 'toggle']) {
+    document.addEventListener(
+      type,
+      (event) => {
+        if (event.target instanceof HTMLDialogElement) onClosed(event.target);
+      },
+      true,
+    );
+  }
 
   window.addEventListener('hashchange', syncWithHash);
   syncWithHash();

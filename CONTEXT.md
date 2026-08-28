@@ -5,7 +5,7 @@ Single-context repo: a one-page Astro 5 marketing site for TCT Infotech Group LL
 ## Glossary
 
 - **Popup** — the user-facing word for anything opened over the page. In code it is a **Modal**: `src/components/Modal.astro` renders a native `<dialog id="<name>-modal" class="modal">`. Never say "overlay" — that was the reverted hand-rolled implementation.
-- **Trigger** — any element carrying `data-open-modal="<name>"`. The single opener script in `src/layouts/Layout.astro` handles every trigger; components never call `showModal()` themselves.
+- **Trigger** — any element carrying `data-open-modal="<name>"`. The single opener script in `src/layouts/Layout.astro` handles every trigger; components never call `showModal()` themselves. Components react to the `modal:open` and `modal:close` events the opener dispatches on the `<dialog>` (not to the raw `close` event).
 - **Stacked open** — a trigger with `data-modal-stack` opens its popup on top of the current one instead of closing it (used by the privacy link inside the contact form).
 - **Hash route** — a popup whose `<dialog>` has `data-hash-open` also opens when the URL hash is `#<name>` (only `privacy` today), so `/#privacy` is a shareable link.
 - **The four popups** — `service` (details for a service card), `contact` (the contact/quote form), `schedule` (discovery-call booking), `privacy` (the privacy policy accordion).
