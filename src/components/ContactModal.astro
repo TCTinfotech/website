@@ -164,6 +164,8 @@ import { site } from '../config/site';
   if (dialog && form instanceof HTMLFormElement && status && success) {
     const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const fallbackEmail = form.dataset.fallbackEmail;
+    // Title + subtitle block in the popup header; hidden once the success panel (with its own heading) is shown.
+    const headerText = dialog.querySelector<HTMLElement>('.modal-header > div');
 
     dialog.addEventListener('modal:open', () => {
       form.querySelector<HTMLInputElement>('#contact-name')?.focus();
@@ -188,6 +190,7 @@ import { site } from '../config/site';
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         form.hidden = true;
+        if (headerText) headerText.hidden = true;
         success.hidden = false;
         success.focus();
       } catch {
@@ -201,6 +204,7 @@ import { site } from '../config/site';
     dialog.addEventListener('modal:close', () => {
       form.reset();
       form.hidden = false;
+      if (headerText) headerText.hidden = false;
       success.hidden = true;
       status.textContent = '';
     });
