@@ -2,8 +2,10 @@
 # Place this file at the project root.
 
 [build]
-  # Use corepack to ensure pnpm is available, install deps, then build
-  command = "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm build"
+  # corepack reads the pnpm version pinned in package.json "packageManager" so Netlify
+  # installs with the same pnpm that wrote the lockfile (pnpm@latest is 11.x, which
+  # enforces a 24h minimumReleaseAge and rejected fresh lockfile entries).
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
   publish = "dist"
 
 # Node version for Netlify builds (24 = Netlify image default as of 2026-08)
