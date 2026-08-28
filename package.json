@@ -6,15 +6,24 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lighthouse": "lhci autorun",
+    "build:dev": "astro build && lhci autorun"
   },
   "dependencies": {
     "astro": "^5.13.7"
   },
   "devDependencies": {
+    "@lhci/cli": "0.15.1",
+    "@netlify/plugin-lighthouse": "^6.0.4",
+    "@tailwindcss/postcss": "^4.1.13",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
-  "tailwindcss": "^4.1.13",
-  "@tailwindcss/postcss": "^4.1.13"
+    "tailwindcss": "^4.1.13"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "puppeteer"
+    ]
   }
 }
