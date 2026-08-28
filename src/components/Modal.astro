@@ -1,0 +1,136 @@
+---
+/**
+ * The single popup primitive (see docs/adr/0001-native-dialog-popups.md).
+ * Renders <dialog id="{name}-modal">. Open it with any element carrying
+ * data-open-modal="{name}"; the opener script lives in layouts/Layout.astro.
+ */
+interface Props {
+  name: string;
+  title: string;
+  subtitle?: string;
+  wide?: boolean;
+  closeLabel?: string;
+  /** Also open when the URL hash is #{name} (shareable link). */
+  hashOpen?: boolean;
+}
+
+const { name, title, subtitle, wide = false, closeLabel = 'Close', hashOpen = false } = Astro.props;
+const id = `${name}-modal`;
+---
+
+<dialog id={id} class:list={['modal', { 'modal-wide': wide }]} aria-labelledby={`${id}-title`} data-hash-open={hashOpen ? '' : undefined}>
+  <div class="modal-body">
+    <div class="modal-header">
+      <div>
+        <h2 id={`${id}-title`} class="modal-title">{title}</h2>
+        {subtitle && <p class="modal-subtitle">{subtitle}</p>}
+      </div>
+      <button type="button" class="modal-close" data-close-modal aria-label={closeLabel}>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+    <slot />
+  </div>
+</dialog>
+
+<style is:global>
+  /* Global: shared by every popup and by slotted content from other components. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+  }
+
+  body:has(dialog[open]) #main-header {
+    padding-right: var(--scrollbar-width, 0px);
+  }
+
+  .modal {
+    color-scheme: dark;
+    width: min(100% - 2rem, 40rem);
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.5rem;
+    background: #0b1120;
+    color: #fff;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+
+  .modal-wide {
+    width: min(100% - 2rem, 60rem);
+  }
+
+  .modal::backdrop {
+    background: rgba(4, 7, 13, 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal[open] {
+    animation: modal-in 0.2s ease-out;
+  }
+
+  .modal-body {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 2rem;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+  }
+
+  .modal-subtitle {
+    margin-top: 0.25rem;
+    color: #9ca3af;
+  }
+
+  .modal-close {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: #d1d5db;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .modal-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .modal :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal[open] {
+      animation: none;
+    }
+  }
+</style>

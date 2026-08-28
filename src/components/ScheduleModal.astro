@@ -1,0 +1,41 @@
+---
+import Modal from './Modal.astro';
+import { site } from '../config/site';
+
+// Rendered only when a booking URL is configured; otherwise scheduling
+// triggers point at the contact popup (see scheduleTrigger() in config/site.ts).
+const url = site.schedulerUrl;
+---
+
+{url && (
+  <Modal name="schedule" wide title="Schedule a discovery call" subtitle='Pick a time that works for you. We will learn your goals and what "good" looks like for your organization.' closeLabel="Close scheduler">
+    <div class="scheduler-frame">
+      <iframe title="Discovery call booking calendar" data-src={url} loading="lazy"></iframe>
+    </div>
+  </Modal>
+)}
+
+<style>
+  .scheduler-frame {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .scheduler-frame iframe {
+    display: block;
+    width: 100%;
+    height: min(70vh, 44rem);
+    border: 0;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('schedule-modal');
+  const frame = dialog?.querySelector('iframe');
+
+  // Load the third-party booking page only once the popup is actually opened.
+  dialog?.addEventListener('modal:open', () => {
+    if (frame && !frame.src && frame.dataset.src) frame.src = frame.dataset.src;
+  });
+</script>

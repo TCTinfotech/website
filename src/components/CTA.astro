@@ -1,18 +1,21 @@
 ---
+import { site, scheduleTrigger } from '../config/site';
 const heading = 'Ready to make';
 const headingEm = 'IT easy?';
 const subcopy = "Let's map a plan that fits your goals and budget. We'll take the time to understand your needs and design a solution that just works—day in, day out.";
 const primary = {
   label: 'Schedule Discovery Call',
-  href: 'mailto:Info@tctinfotech.com?subject=Discovery Call Request',
+  href: '#',
+  modal: scheduleTrigger(),
   classes: 'px-10 py-5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full text-lg font-semibold transition-all duration-200 transform hover:scale-105 shadow-xl hover:shadow-2xl'
 };
 const secondary = {
   label: 'Get Tailored IT Roadmap',
-  href: 'mailto:Info@tctinfotech.com?subject=Tailored Quote Request',
+  href: '#',
+  modal: 'contact',
   classes: 'px-10 py-5 border-2 border-white/30 hover:border-white/50 text-white rounded-full text-lg font-semibold transition-all duration-200 backdrop-blur-sm hover:bg-white/10'
 };
-const contact = { intro: 'Email us directly', email: 'Info@tctinfotech.com', emailLink: 'mailto:Info@tctinfotech.com' };
+const contact = { intro: 'Email us directly', email: site.contactEmail, emailLink: `mailto:${site.contactEmail}` };
 const responseTime = 'Within 24 hours';
 const highlights = [
   { title: 'No Surprise Costs', subtitle: 'Transparent pricing', iconBg: 'bg-gradient-to-br from-green-500 to-green-600', iconSvg: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>` },
@@ -26,8 +29,8 @@ const highlights = [
     <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">{heading} <span class="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">{headingEm}</span></h2>
     <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">{subcopy}</p>
     <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
-      <a href={primary.href} class={primary.classes}>{primary.label}</a>
-      <a href={secondary.href} class={secondary.classes}>{secondary.label}</a>
+      <a href={primary.href} data-open-modal={primary.modal} class={primary.classes}>{primary.label}</a>
+      <a href={secondary.href} data-open-modal={secondary.modal} class={secondary.classes}>{secondary.label}</a>
     </div>
     <div class="bg-white/5 backdrop-blur-sm border border-white/20 rounded-3xl p-8 max-w-2xl mx-auto">
       <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">

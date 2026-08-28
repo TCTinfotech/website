@@ -23,3 +23,7 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 tct.code-workspace
+
+# agent scratch / local lighthouse reports
+.scratch/
+.lighthouseci/

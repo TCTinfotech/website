@@ -1,0 +1,137 @@
+---
+import '../styles/index.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactModal from '../components/ContactModal.astro';
+import ScheduleModal from '../components/ScheduleModal.astro';
+import PrivacyModal from '../components/PrivacyModal.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[#04070D] text-white font-inter">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <ContactModal />
+    <ScheduleModal />
+    <PrivacyModal />
+  </body>
+</html>
+
+<script>
+  // Popup opener — the only place that opens/closes <dialog>s.
+  // Contract: docs/adr/0001-native-dialog-popups.md
+  const HASH_FLAG = 'openedByHash';
+  const CLOSED_FLAG = 'modalClosed';
+
+  function dialogFor(name: string): HTMLDialogElement | null {
+    const el = document.getElementById(`${name}-modal`);
+    return el instanceof HTMLDialogElement ? el : null;
+  }
+
+  function setScrollbarWidth() {
+    const width = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scrollbar-width', `${width}px`);
+  }
+
+  function closeAllOpen() {
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close());
+  }
+
+  function openModal(name: string, opts: { stack?: boolean; fromHash?: boolean } = {}): boolean {
+    const dialog = dialogFor(name);
+    if (!dialog) return false;
+    if (dialog.open) return true;
+    if (!opts.stack) closeAllOpen();
+    if (!document.querySelector('dialog[open]')) setScrollbarWidth();
+    if (opts.fromHash) dialog.dataset[HASH_FLAG] = '';
+    delete dialog.dataset[CLOSED_FLAG];
+    dialog.showModal();
+    dialog.dispatchEvent(new CustomEvent('modal:open'));
+    return true;
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const opener = target.closest<HTMLElement>('[data-open-modal]');
+    if (opener?.dataset.openModal) {
+      event.preventDefault();
+      openModal(opener.dataset.openModal, { stack: opener.hasAttribute('data-modal-stack') });
+      return;
+    }
+
+    if (target.closest('[data-close-modal]')) {
+      target.closest('dialog')?.close();
+      return;
+    }
+
+    // A click on the dialog element itself (not its contents) is a backdrop click.
+    if (target instanceof HTMLDialogElement && target.open) target.close();
+  });
+
+  // Hash route: /#privacy opens the popup marked data-hash-open, and stays linkable.
+  function syncWithHash() {
+    const name = location.hash.slice(1);
+    document.querySelectorAll<HTMLDialogElement>('dialog[open][data-hash-open]').forEach((d) => {
+      if (d.id !== `${name}-modal`) d.close();
+    });
+    if (!name) return;
+    const dialog = dialogFor(name);
+    if (dialog?.hasAttribute('data-hash-open')) openModal(name, { fromHash: true });
+  }
+
+  // Closing: browsers fire 'close' and (newer ones) 'toggle' — neither bubbles, and
+  // some builds only deliver one of them. Normalise to a single 'modal:close' per cycle.
+  function onClosed(dialog: HTMLDialogElement) {
+    if (dialog.open || CLOSED_FLAG in dialog.dataset) return;
+    dialog.dataset[CLOSED_FLAG] = '';
+
+    if (HASH_FLAG in dialog.dataset) {
+      delete dialog.dataset[HASH_FLAG];
+      const name = dialog.id.replace(/-modal$/, '');
+      if (location.hash === `#${name}`) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    }
+    dialog.dispatchEvent(new CustomEvent('modal:close'));
+  }
+
+  for (const type of ['close', 'toggle']) {
+    document.addEventListener(
+      type,
+      (event) => {
+        if (event.target instanceof HTMLDialogElement) onClosed(event.target);
+      },
+      true,
+    );
+  }
+
+  window.addEventListener('hashchange', syncWithHash);
+  syncWithHash();
+</script>
